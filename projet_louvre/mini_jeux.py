@@ -21,3 +21,9 @@ def _normaliser(texte):
         def enigme_logique(detective):
             e = _charger_enigme("E01")
             print(e["question"])
+
+                for i in range(3):
+                    reponse = input("Code : ")
+def mots_cles(detective):
+    e = _charger_enigme("E02")
+    print(e["texte"])
