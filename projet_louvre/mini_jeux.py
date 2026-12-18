@@ -29,6 +29,6 @@ def mots_cles(detective):
     print(e["texte"]
     for i in range(3):
         reponse = input("Mot clé : ")
-    if _normaliser(reponse) == _normaliser(e["reponse"]):
+     if _normaliser(reponse) == _normaliser(e["reponse"]):
         detective["score"] += 10
-    return True
+    return \True
