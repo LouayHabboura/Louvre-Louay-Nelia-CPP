@@ -27,7 +27,7 @@ def _normaliser(texte):
 def mots_cles(detective):
     e = _charger_enigme("E02")
     print(e["texte"]
-    for i in range(3):
+for i in range(3):
         reponse = input("Mot clé : ")
      if _normaliser(reponse) == _normaliser(e["reponse"]):
         detective["score"] += 10
