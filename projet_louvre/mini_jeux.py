@@ -32,3 +32,20 @@ def mots_cles(detective):
      if _normaliser(reponse) == _normaliser(e["reponse"]):
         detective["score"] += 10
     return \True
+
+    def enigme_logique(detectiv):
+        e = _charger_enigme("E01")
+        print(e["question"])
+
+        for i in range(3):
+            reponse = input("Entrez le code : ")
+
+            if reponse == e["reponse"]:
+                detective["score"] += 10
+                return True
+
+            print("Mauvaise réponse")
+
+        print("Vous forcez la porte avec un pied-de-biche")
+        detective["score"] -= 10
+        return False
