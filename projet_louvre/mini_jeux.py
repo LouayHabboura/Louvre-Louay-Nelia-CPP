@@ -46,7 +46,7 @@ def incoherence(detective, verite):
         print(lettre+" : "+version["choix"][lettre])
     essais=0
     comp=False
-    while essais<3 and comp==True:
+    while essais< 3 and comp==False:
         rep=input("Quel est votre choix ? A,B ou C ?: ")
         rep=rep.strip().upper()
         if rep in version["choix"]:
