@@ -17,13 +17,12 @@ def _normaliser(texte):
         texte = texte.replace(accents[i], lettres[i])
 
     return texte
-    def _
-        def enigme_logique(detective):
-            e = _charger_enigme("E01")
-            print(e["question"])
 
-                for i in range(3):
-                    reponse = input("Code : ")
+def enigme_logique(detective):
+    e = _charger_enigme("E01")
+    print(e["question"])
+
+
 def mots_cles(detective):
     e = _charger_enigme("E02")
     print(e["texte"]
