@@ -7,7 +7,7 @@ def chemin(nom):
 
 def charger_fichier(nom):
     with open(chemin(nom), "r", encoding="utf-8") as f:
-    return json.load(f)
+        return json.load(f)
 
 def ecrire_json(donnees, nom):
     with open(chemin(nom), "w", encoding="utf-8") as f:
@@ -18,7 +18,7 @@ def noter_au_journal(message):
         f.write(message+"\n")
 
 def remplacer_rapport(contenu):
-    with open(chemin("rapport_final.txt"),"w",encoding="utf-8" as f:
+    with open(chemin("rapport_final.txt"),"w",encoding="utf-8") as f:
         f.write(contenu)
 
 def trier(scores):
