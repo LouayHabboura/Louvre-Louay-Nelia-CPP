@@ -1,7 +1,8 @@
 import random
 from personnages import VISITEURS, EMPLOYES, CODES
-from utils import charger_fichier, ecrire_json
+from utils import charger_fichier, ecrire_json, noter_au_journal
 from indices import choisir_indices
+from mini_jeux import enigme_logique
 
 
 def entrer():
@@ -54,9 +55,10 @@ def _generer_partie():
 
 def _afficher_etat(detective, verite):
     print("Chapitre :", detective["chapitre"])
-    print("Score :", detective["score"])
+    print("Score du détective :", detective["score"])
 
     suspects = detective["suspects_identifies"]
+
     print("Suspects identifiés :", len(suspects), "/", len(VISITEURS))
 
     for code in suspects:
@@ -75,16 +77,51 @@ def _relever_indice(detective, code, verite):
     if code in choisir_indices(verite["type_affaire"]):
         if code not in detective["indices_trouves"]:
             detective["indices_trouves"].append(code)
-            print("Nouvel indice trouvé :", code)
+            print("Indice", code, "ajouté à votre dossier")
 
 
 def _chapitre1(detective, contexte, verite):
-    detective["chapitre"] = 1
+    print("CHAPITRE 1 - DÉCOUVERTE DU VOL")
+    print("Quatre bijoux ont disparu au musée du Louvre.")
+    print("Le directeur vous demande de venir enquêter.")
 
-    print("Chapitre 1 : Le vol des bijoux")
-    print("Des bijoux ont disparu au musée du Louvre.")
-    print("Vous devez découvrir ce qui s'est passé.")
+    objets = charger_fichier("objets_voles.json")
 
-    _afficher_etat(detective, verite)
+    print("Liste des pièces disparues :")
+
+    for objet in objets:
+        print(objet["id"], objet["nom"])
+        print("Vitrine :", objet["vitrine"])
+        print("Emplacement :", objet["emplacement"])
+        print("Valeur :", objet["valeur_estimee"], "euros")
+
+    print("Valeur totale :", verite["vol_au_depart"], "euros")
+    print("Vous arrivez dans la Galerie d'Apollon.")
+
+    noter_au_journal("Découverte du vol des bijoux")
+
+    detective["chapitre"] = 2
+
+    entrer()
+
+
+def _chapitre2(detective, contexte, verite):
+    print("CHAPITRE 2 - INSPECTION DE LA SCÈNE")
+    print("Vous examinez les vitrines V12, V14, V16 et V18.")
+    print("Le système d'alarme a été neutralisé.")
+
+    _relever_indice(detective, "I01", verite)
+
+    if enigme_logique(detective):
+        print("La porte s'ouvre avec le code.")
+    else:
+        print("La porte est forcée.")
+
+    print("Vous accédez aux images des caméras.")
+    print("Les images seront analysées au chapitre 4.")
+
+    noter_au_journal("Inspection de la scène terminée")
+
+    detective["chapitre"] = 3
 
     entrer()
