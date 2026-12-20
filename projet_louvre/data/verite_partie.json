@@ -1,0 +1,21 @@
+{
+    "coupable_principal": "V03",
+    "complice": null,
+    "type_affaire": "mise_en_scene",
+    "innocente": "V05",
+    "vol_au_depart": 20600000,
+    "scores_de_base": {
+        "V01": 18,
+        "V02": 10,
+        "V03": 18,
+        "V04": 26,
+        "V05": 15,
+        "V06": 14,
+        "V07": 2,
+        "E01": 14,
+        "E02": 2,
+        "E03": 1,
+        "E04": 15,
+        "E05": 28
+    }
+}

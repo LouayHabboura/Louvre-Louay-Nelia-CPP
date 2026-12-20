@@ -1,4 +1,5 @@
 import random
+import time
 from personnages import VISITEURS, EMPLOYES, CODES
 from utils import charger_fichier, ecrire_json, noter_au_journal,remplacer_rapport
 from indices import choisir_indices,analyser,afficher_cartes,afficher_scores
@@ -203,25 +204,25 @@ def _chapitre4(detective, contexte, verite):
     print("CHAPITRE 4 - ANALYSE DES INDICES")
     print("==============================================================")
     print("Le laboratoire et le service video rendent leurs conclusions :")
-    d = len(a["indices_trouves"])
-    _relever_indice(a, "I02", c)
-    if d<len(a["indices_trouves"]):
+    d = len(detective["indices_trouves"])
+    _relever_indice(detective, "I02", contexte)
+    if d<len(detective["indices_trouves"]):
         print("[+ Indice I02 ajoute a votre dossier]")
-    d=len(a["indices_trouves"])
-    _relever_indice(a, "I06", c)
-    if d<len(a["indices_trouves"]):
+    d=len(detective["indices_trouves"])
+    _relever_indice(detective, "I06", contexte)
+    if d<len(detective["indices_trouves"]):
         print("[+ Indice I06 ajoute a votre dossier]")
-    d=len(a["indices_trouves"])
-    _relever_indice(a, "I08", c)
-    if d<len(a["indices_trouves"]):
+    d=len(detective["indices_trouves"])
+    _relever_indice(detective, "I08", contexte)
+    if d<len(detective["indices_trouves"]):
         print("[+ Indice I08 ajoute a votre dossier]")
-    afficher_cartes(a, c)
-    incoherence(a,c)
-    d=analyser(a,c)
+    afficher_cartes(detective, contexte)
+    incoherence(detective, contexte)
+    d=analyser(detective, contexte)
     afficher_scores(d)
     noter_au_journal("Chapitre 4 : analyse des indices.")
     entrer()
-    a["chapitre"]=5
+    detective["chapitre"]=5
 
 
 def _chapitre5(detective, contexte, verite):
@@ -230,32 +231,33 @@ def _chapitre5(detective, contexte, verite):
     print("==============================================================")
     print("Les journaux techniques de la nuit sont enfin exploitables.")
     print("Reconstituez le deroule des faits pour comprendre la mecanique du vol.")
-    d=horaires(a)
+    d=horaires(detective)
     if d:
-        e=len(a["indices_trouves"])
-        _relever_indice(a, "I07",c)
-        if e<len(a["indices_trouves"]):
+        e=len(detective["indices_trouves"])
+        _relever_indice(detective, "I07",contexte)
+        if e<len(detective["indices_trouves"]):
             print("[+ Indice I07 ajoute a votre dossier]")
-        if c["type_affaire"]=="faux_vol":
-            e=len(a["indices_trouves"])
-            _relever_indice(a, "I09",c)
-            if e<len(a["indices_trouves"]):
+        if contexte["type_affaire"]=="faux_vol":
+            e=len(detective["indices_trouves"])
+            _relever_indice(detective, "I09",contexte)
+            if e<len(detective["indices_trouves"]):
                 print("[+ Indice I09 ajoute a votre dossier]")
-    afficher_cartes(a,c)
+    afficher_cartes(detective,contexte)
     noter_au_journal("Chapitre 5 : reconstitution chronologique.")
     entrer()
-    a["chapitre"]=6
+    detective["chapitre"]=6
 
-def _chapitre6(a,b,c):
+
+def _chapitre6(detective, contexte, verite):
     print("==============================================================")
     print("CHAPITRE 6 - ACCUSATION FINALE")
     print("==============================================================")
-    if c["type_affaire"]=="faux_vol":
-        d=len(a["indices_trouves"])
-        _relever_indice(a,"I10",c)
-        if len(d<a["indices_trouves"]):
+    if contexte["type_affaire"]=="faux_vol":
+        d=len(detective["indices_trouves"])
+        _relever_indice(detective,"I10",contexte)
+        if len(detective["indices_trouves"])>d:
             print("[+ Indice I10 ajoute a votre dossier]")
-    d=analyser(a,c)
+    d=analyser(detective,contexte)
     afficher_scores(d)
     print("Le procureur attend votre mandat. Qui est le coupable ?")
     print("Codes : V01 a V07 - ou 'aucun' si vous pensez qu'il n'y a pas de vol.")
@@ -298,33 +300,34 @@ def _chapitre6(a,b,c):
                     f=False
                 else:
                     print("Code inconnu. Reessayez.")
-    _conclure(a,b,c,e,j)
+    _conclure(detective,contexte,verite,e,j)
 
-def _conclure(a,b,c,d,e):
-    f=c["coupable_principal"]
-    g=c["complice"]
-    h=c["type_affaire"]
+
+def _conclure(detective, contexte, verite, accuse, complice_accuse):
+    f=verite["coupable_principal"]
+    g=verite["complice"]
+    h=verite["type_affaire"]
     if h=="faux_vol":
-        if d==None:
+        if accuse==None:
             i="affaire_resolue"
             j=60
         else:
             i="erreur_judiciaire"
             j=10
     else:
-        if d==None:
+        if accuse==None:
             i="affaire_non_resolue"
             j=5
-        elif d==f:
+        elif accuse==f:
             if g==None:
-                if e==None:
+                if complice_accuse==None:
                     i="affaire_resolue"
                     j=60
                 else:
                     i="erreur_judiciaire"
                     j=10
             else:
-                if e==g:
+                if complice_accuse==g:
                     i="affaire_resolue"
                     j=60
                 else:
@@ -333,7 +336,7 @@ def _conclure(a,b,c,d,e):
         else:
             i="erreur_judiciaire"
             j=10
-    a["score"]=a["score"]+j
+    detective["score"]=detective["score"]+j
     print("==============================================================")
     print("VERDICT")
     print("==============================================================")
@@ -360,18 +363,18 @@ def _conclure(a,b,c,d,e):
         print("Coupable reel : aucun")
     if g!=None:
         print("Complice reel : "+CODES[g])
-    print("Score final du detective : "+str(a["score"]))
-    if d!=None:
-        k=CODES[d]
+    print("Score final du detective : "+str(detective["score"]))
+    if accuse!=None:
+        k=CODES[accuse]
     else:
         k="aucun"
-    if e!=None:
-        l=CODES[e]
+    if complice_accuse!=None:
+        l=CODES[complice_accuse]
     else:
         l="aucun"
     m=""
     m=m+"Rapport final de l'enquete\n"
-    m=m+"Detective : "+a["nom"]+"\n"
+    m=m+"Detective : "+detective["nom"]+"\n"
     m=m+"Type d'affaire : "+h+"\n"
     if f!=None:
         m=m+"Coupable reel : "+CODES[f]+"\n"
@@ -384,14 +387,15 @@ def _conclure(a,b,c,d,e):
     m=m+"Accuse par le detective : "+k+"\n"
     m=m+"Complice accuse : "+l+"\n"
     m=m+"Denouement : "+i+"\n"
-    m=m+"Score final : "+str(a["score"])+"\n"
+    m=m+"Score final : "+str(detective["score"])+"\n"
     remplacer_rapport(m)
-    noter_au_journal("Fin de partie : "+i+", score "+str(a["score"]))
+    noter_au_journal("Fin de partie : "+i+", score "+str(detective["score"]))
     print("Rapport final enregistre dans data/rapport_final.txt")
     print("Journal de bord enregistre dans data/journal_enquete.txt")
-    print("Merci d'avoir enquete, Detective "+a["nom"]+".")
+    print("Merci d'avoir enquete, Detective "+detective["nom"]+".")
 
-def debuter_enquete(a):
+
+def debuter_enquete(detective):
     b=charger_fichier("sauvegarde.json")
     c=False
     d=None
@@ -401,29 +405,29 @@ def debuter_enquete(a):
         if f.strip().lower()=="o":
             c=True
             for g in b["detective"]:
-                a[g]=b["detective"][g]
+                detective[g]=b["detective"][g]
             d=b["contexte"]
             e=b["verite"]
     if not c:
         e=_generer_partie()
         d={"interroges":[]}
     if c:
-        _afficher_etat(a,e)
+        _afficher_etat(detective,e)
         entrer()
-    while a["chapitre"]<6:
-        f=a["chapitre"]
+    while detective["chapitre"]<6:
+        f=detective["chapitre"]
         if f==1:
-            _chapitre1(a,d,e)
+            _chapitre1(detective,d,e)
         elif f==2:
-            _chapitre2(a,d,e)
+            _chapitre2(detective,d,e)
         elif f==3:
-            _chapitre3(a,d,e)
+            _chapitre3(detective,d,e)
         elif f==4:
-            _chapitre4(a,d,e)
+            _chapitre4(detective,d,e)
         elif f==5:
-            _chapitre5(a,d,e)
-        b={"detective":a,"contexte":d,"verite":e,"sauvegarde_le":time.strftime("%d/%m/%Y %H:%M:%S")}
+            _chapitre5(detective,d,e)
+        b={"detective":detective,"contexte":d,"verite":e,"sauvegarde_le":time.strftime("%d/%m/%Y %H:%M:%S")}
         ecrire_json(b,"sauvegarde.json")
-    _chapitre6(a,d,e)
+    _chapitre6(detective,d,e)
     b={"detective":None,"contexte":None,"verite":None,"sauvegarde_le":None}
     ecrire_json(b,"sauvegarde.json")
