@@ -1,8 +1,9 @@
 import random
 from personnages import VISITEURS, EMPLOYES, CODES
-from utils import charger_fichier, ecrire_json, noter_au_journal
-from indices import choisir_indices
-from mini_jeux import enigme_logique
+from utils import charger_fichier, ecrire_json, noter_au_journal,remplacer_rapport
+from indices import choisir_indices,analyser,afficher_cartes,afficher_scores
+from mini_jeux import enigme_logique,mots_cles,incoherence,horaires
+from enquete import interroger,trouver_personne
 
 
 def entrer():
@@ -389,3 +390,40 @@ def _conclure(a,b,c,d,e):
     print("Rapport final enregistre dans data/rapport_final.txt")
     print("Journal de bord enregistre dans data/journal_enquete.txt")
     print("Merci d'avoir enquete, Detective "+a["nom"]+".")
+
+def debuter_enquete(a):
+    b=charger_fichier("sauvegarde.json")
+    c=False
+    d=None
+    e=None
+    if b["detective"]!=None:
+        f=input("Une sauvegarde existe. Reprendre la partie ? (o/n) : ")
+        if f.strip().lower()=="o":
+            c=True
+            for g in b["detective"]:
+                a[g]=b["detective"][g]
+            d=b["contexte"]
+            e=b["verite"]
+    if not c:
+        e=_generer_partie()
+        d={"interroges":[]}
+    if c:
+        _afficher_etat(a,e)
+        entrer()
+    while a["chapitre"]<6:
+        f=a["chapitre"]
+        if f==1:
+            _chapitre1(a,d,e)
+        elif f==2:
+            _chapitre2(a,d,e)
+        elif f==3:
+            _chapitre3(a,d,e)
+        elif f==4:
+            _chapitre4(a,d,e)
+        elif f==5:
+            _chapitre5(a,d,e)
+        b={"detective":a,"contexte":d,"verite":e,"sauvegarde_le":time.strftime("%d/%m/%Y %H:%M:%S")}
+        ecrire_json(b,"sauvegarde.json")
+    _chapitre6(a,d,e)
+    b={"detective":None,"contexte":None,"verite":None,"sauvegarde_le":None}
+    ecrire_json(b,"sauvegarde.json")
