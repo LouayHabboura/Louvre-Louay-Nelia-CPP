@@ -81,50 +81,68 @@ def _relever_indice(detective, code, verite):
 
 
 def _chapitre1(detective, contexte, verite):
-    print("CHAPITRE 1 - DÉCOUVERTE DU VOL")
-    print("Quatre bijoux ont disparu au musée du Louvre.")
-    print("Le directeur vous demande de venir enquêter.")
-
-    objets = charger_fichier("objets_voles.json")
-
+    print("==============================================================")
+    print("CHAPITRE 1 — DÉCOUVERTE DU VOL")
+    print("==============================================================")
+    print()
+    print("Paris, 8 h 05. Une nuit froide de mars vient de s'achever.")
+    print("Le téléphone sonne : le directeur du musée du Louvre est au bout du fil.")
+    print()
+    print("« Détective " + detective["nom"] + ", il faut venir immédiatement ! Cette nuit, la Galerie")
+    print("d'Apollon a été dérobée. Quatre pièces majeures ont disparu »")
+    print()
     print("Liste des pièces disparues :")
 
+    objets = charger_fichier("objets_voles.json")
+    total = 0
+
     for objet in objets:
-        print(objet["id"], objet["nom"])
-        print("Vitrine :", objet["vitrine"])
-        print("Emplacement :", objet["emplacement"])
-        print("Valeur :", objet["valeur_estimee"], "euros")
+        valeur = format(objet["valeur_estimee"], ",").replace(",", " ")
+        print("  •", objet["id"], "—", objet["nom"], "— vitrine", objet["vitrine"] + ",", objet["emplacement"], "—", valeur, "€")
+        total += objet["valeur_estimee"]
 
-    print("Valeur totale :", verite["vol_au_depart"], "euros")
-    print("Vous arrivez dans la Galerie d'Apollon.")
+    print("  Valeur totale estimée :", format(total, ",").replace(",", " "), "€")
+    print()
+    print("Vous gagnez la Galerie d'Apollon : quatre vitrines vides, un sas d'alarme")
+    print("neutralisé, et un personnel sous le choc. L'enquête commence.")
+    print()
 
-    noter_au_journal("Découverte du vol des bijoux")
-
-    detective["chapitre"] = 2
-
+    noter_au_journal("Chapitre 1 : découverte du vol.")
     entrer()
+    detective["chapitre"] = 2
 
 
 def _chapitre2(detective, contexte, verite):
-    print("CHAPITRE 2 - INSPECTION DE LA SCÈNE")
-    print("Vous examinez les vitrines V12, V14, V16 et V18.")
-    print("Le système d'alarme a été neutralisé.")
+    print("==============================================================")
+    print("CHAPITRE 2 — INSPECTION DE LA SCÈNE")
+    print("==============================================================")
+    print()
+    print("La scène est bouclée, rubalises déployées. Vous examinez les vitrines :")
+    print("les serrures V12, V14, V16 et V18 présentent des micro-rayures récentes,")
+    print("et le système d'alarme a été neutralisé de 23 h 52 à 00 h 01.")
 
+    avant = len(detective["indices_trouves"])
     _relever_indice(detective, "I01", verite)
 
-    if enigme_logique(detective):
-        print("La porte s'ouvre avec le code.")
-    else:
-        print("La porte est forcée.")
+    if len(detective["indices_trouves"]) > avant:
+        print("[+ Indice I01 ajouté à votre dossier]")
 
-    print("Vous accédez aux images des caméras.")
-    print("Les images seront analysées au chapitre 4.")
+    print()
+    print("Seule une personne connaissant le code de maintenance a pu agir ainsi.")
+    print("Le directeur vous confie les accès : « Ouvrez la salle des caméras pour")
+    print("consulter les enregistrements de la nuit. »")
+    print()
 
-    noter_au_journal("Inspection de la scène terminée")
+    enigme_logique(detective)
 
-    detective["chapitre"] = 3
+    print()
+    print("La salle des caméras est ouverte. Les images sont copiées ; leur analyse")
+    print("demandera quelques heures (elle sera disponible au chapitre 4).")
+    print()
 
+    noter_au_journal("Chapitre 2 : inspection de la scène.")
     entrer()
+    detective["chapitre"] = 3
 
 
 
