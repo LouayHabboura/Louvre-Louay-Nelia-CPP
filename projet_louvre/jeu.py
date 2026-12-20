@@ -278,3 +278,59 @@ def _conclure(a,b,c,d,e):
             i="erreur_judiciaire"
             j=10
     a["score"]=a["score"]+j
+    print("==============================================================")
+    print("VERDICT")
+    print("==============================================================")
+    if i=="affaire_resolue":
+        if h=="faux_vol":
+            print("Vous avez compris : aucun vol n'a eu lieu.")
+            print("Les bijoux n'ont jamais quitte le musee et sont retrouves.")
+        else:
+            print("Accusation brillante. Le coupable est confondu.")
+            print("Les bijoux sont retrouves et la justice est rendue au Louvre.")
+    elif i=="coupable_trouve_complice_manquant":
+        print("Le coupable est identifie, mais son complice court toujours.")
+        print("Une partie de l'affaire reste irresolue.")
+    elif i=="erreur_judiciaire":
+        print("Erreur judiciaire : une personne innocente a ete accusee a tort.")
+        print("Le veritable coupable court toujours.")
+    else:
+        print("Faute d'accusation, le parquet classe l'affaire sans suite.")
+        print("L'affaire du Louvre restera non resolue.")
+    print("Type d'affaire reel : "+h)
+    if f!=None:
+        print("Coupable reel : "+CODES[f])
+    else:
+        print("Coupable reel : aucun")
+    if g!=None:
+        print("Complice reel : "+CODES[g])
+    print("Score final du detective : "+str(a["score"]))
+    if d!=None:
+        k=CODES[d]
+    else:
+        k="aucun"
+    if e!=None:
+        l=CODES[e]
+    else:
+        l="aucun"
+    m=""
+    m=m+"Rapport final de l'enquete\n"
+    m=m+"Detective : "+a["nom"]+"\n"
+    m=m+"Type d'affaire : "+h+"\n"
+    if f!=None:
+        m=m+"Coupable reel : "+CODES[f]+"\n"
+    else:
+        m=m+"Coupable reel : aucun\n"
+    if g!=None:
+        m=m+"Complice reel : "+CODES[g]+"\n"
+    else:
+        m=m+"Complice reel : aucun\n"
+    m=m+"Accuse par le detective : "+k+"\n"
+    m=m+"Complice accuse : "+l+"\n"
+    m=m+"Denouement : "+i+"\n"
+    m=m+"Score final : "+str(a["score"])+"\n"
+    remplacer_rapport(m)
+    noter_au_journal("Fin de partie : "+i+", score "+str(a["score"]))
+    print("Rapport final enregistre dans data/rapport_final.txt")
+    print("Journal de bord enregistre dans data/journal_enquete.txt")
+    print("Merci d'avoir enquete, Detective "+a["nom"]+".")
