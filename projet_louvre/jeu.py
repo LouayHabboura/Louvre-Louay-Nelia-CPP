@@ -1,7 +1,7 @@
 import random
 from personnages import VISITEURS, EMPLOYES, CODES
 from utils import charger_fichier, ecrire_json
-
+from indices import choisir_indices
 def entrer():
     input("Appuyez sur Entrée pour continuer")
 
@@ -47,3 +47,21 @@ def entrer():
         ecrire_json(verite, "verite_partie.json")
 
         return verite
+
+    def _afficher_etat(detective, verite):
+        print("Chapitre :", detective["chapitre"])
+        print("Score :", detective["score"])
+
+        suspects = detective["suspects_identifies"]
+        print("Suspects identifiés :", len(suspects), "/", len(VISITEURS))
+
+        for code in suspects:
+            print(CODES[code])
+
+        indices = detective["indices_trouves"]
+        total = choisir_indices(verite["type_affaire"])
+
+        print("Indices trouvés :", len(indices), "/", len(total))
+
+        for code in indices:
+            print(code)
