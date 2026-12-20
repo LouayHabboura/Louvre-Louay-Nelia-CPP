@@ -77,24 +77,24 @@ def _chapitre3(detective, contexte, verite):
     print("Avant de quitter le musee, un gardien vous remet le registre de nuit")
     print("retrouve sur une cle USB dans le bureau de la securite.")
     avant=len(detective["indices_trouves"])
-    _relever_indice(detective, "I03", verite)
+    _relever_indice(detective,"I03",verite)
     if avant<len(detective["indices_trouves"]):
         print("[+ Indice I03 ajoute a votre dossier]")
     reussite=mots_cles(detective)
     if reussite:
         avant=len(detective["indices_trouves"])
-        _relever_indice(detective, "I04", verite)
+        _relever_indice(detective,"I04",verite)
         if avant<len(detective["indices_trouves"]):
             print("[+ Indice I04 ajoute a votre dossier]")
     else:
         print("Le registre reste inexploitable.")
     avant=len(detective["indices_trouves"])
-    _relever_indice(detective, "I05", verite)
+    _relever_indice(detective,"I05",verite)
     if avant<len(detective["indices_trouves"]):
         print("[+ Indice I05 ajoute a votre dossier]")
     noter_au_journal("Chapitre 3 : interrogatoires.")
     entrer()
-    detective["chapitre"] = 4
+    detective["chapitre"]=4
 
 
 def _chapitre4(detective, contexte, verite):
@@ -102,6 +102,25 @@ def _chapitre4(detective, contexte, verite):
     print("CHAPITRE 4 - ANALYSE DES INDICES")
     print("==============================================================")
     print("Le laboratoire et le service video rendent leurs conclusions :")
+    d = len(a["indices_trouves"])
+    _relever_indice(a, "I02", c)
+    if len(a["indices_trouves"]) > d:
+        print("[+ Indice I02 ajoute a votre dossier]")
+    d = len(a["indices_trouves"])
+    _relever_indice(a, "I06", c)
+    if len(a["indices_trouves"]) > d:
+        print("[+ Indice I06 ajoute a votre dossier]")
+    d = len(a["indices_trouves"])
+    _relever_indice(a, "I08", c)
+    if len(a["indices_trouves"]) > d:
+        print("[+ Indice I08 ajoute a votre dossier]")
+    afficher_cartes(a, c)
+    incoherence(a, c)
+    d = analyser(a, c)
+    afficher_scores(d)
+    noter_au_journal("Chapitre 4 : analyse des indices.")
+    entrer()
+    a["chapitre"] = 5
 def _chapitre5(detective, contexte, verite):
     pass
 
