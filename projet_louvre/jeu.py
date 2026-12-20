@@ -198,28 +198,27 @@ def _chapitre3(detective, contexte, verite):
     entrer()
     detective["chapitre"]=4
 
-
 def _chapitre4(detective, contexte, verite):
     print("==============================================================")
     print("CHAPITRE 4 - ANALYSE DES INDICES")
     print("==============================================================")
     print("Le laboratoire et le service video rendent leurs conclusions :")
-    d = len(detective["indices_trouves"])
-    _relever_indice(detective, "I02", contexte)
-    if d<len(detective["indices_trouves"]):
+    avant=len(detective["indices_trouves"])
+    _relever_indice(detective, "I02", verite)
+    if len(detective["indices_trouves"])>avant:
         print("[+ Indice I02 ajoute a votre dossier]")
-    d=len(detective["indices_trouves"])
-    _relever_indice(detective, "I06", contexte)
-    if d<len(detective["indices_trouves"]):
+    avant=len(detective["indices_trouves"])
+    _relever_indice(detective, "I06", verite)
+    if len(detective["indices_trouves"])>avant:
         print("[+ Indice I06 ajoute a votre dossier]")
-    d=len(detective["indices_trouves"])
-    _relever_indice(detective, "I08", contexte)
-    if d<len(detective["indices_trouves"]):
+    avant=len(detective["indices_trouves"])
+    _relever_indice(detective, "I08", verite)
+    if len(detective["indices_trouves"])>avant:
         print("[+ Indice I08 ajoute a votre dossier]")
-    afficher_cartes(detective, contexte)
-    incoherence(detective, contexte)
-    d=analyser(detective, contexte)
-    afficher_scores(d)
+    afficher_cartes(detective, verite)
+    incoherence(detective, verite)
+    scores=analyser(detective, verite)
+    afficher_scores(scores)
     noter_au_journal("Chapitre 4 : analyse des indices.")
     entrer()
     detective["chapitre"]=5
@@ -231,18 +230,17 @@ def _chapitre5(detective, contexte, verite):
     print("==============================================================")
     print("Les journaux techniques de la nuit sont enfin exploitables.")
     print("Reconstituez le deroule des faits pour comprendre la mecanique du vol.")
-    d=horaires(detective)
-    if d:
-        e=len(detective["indices_trouves"])
-        _relever_indice(detective, "I07",contexte)
-        if e<len(detective["indices_trouves"]):
+    if horaires(detective):
+        avant=len(detective["indices_trouves"])
+        _relever_indice(detective, "I07", verite)
+        if len(detective["indices_trouves"])>avant:
             print("[+ Indice I07 ajoute a votre dossier]")
-        if contexte["type_affaire"]=="faux_vol":
-            e=len(detective["indices_trouves"])
-            _relever_indice(detective, "I09",contexte)
-            if e<len(detective["indices_trouves"]):
+        if verite["type_affaire"]=="faux_vol":
+            avant=len(detective["indices_trouves"])
+            _relever_indice(detective, "I09", verite)
+            if len(detective["indices_trouves"])>avant:
                 print("[+ Indice I09 ajoute a votre dossier]")
-    afficher_cartes(detective,contexte)
+    afficher_cartes(detective, verite)
     noter_au_journal("Chapitre 5 : reconstitution chronologique.")
     entrer()
     detective["chapitre"]=6
@@ -252,182 +250,182 @@ def _chapitre6(detective, contexte, verite):
     print("==============================================================")
     print("CHAPITRE 6 - ACCUSATION FINALE")
     print("==============================================================")
-    if contexte["type_affaire"]=="faux_vol":
-        d=len(detective["indices_trouves"])
-        _relever_indice(detective,"I10",contexte)
-        if len(detective["indices_trouves"])>d:
+    if verite["type_affaire"]=="faux_vol":
+        avant=len(detective["indices_trouves"])
+        _relever_indice(detective, "I10", verite)
+        if len(detective["indices_trouves"])>avant:
             print("[+ Indice I10 ajoute a votre dossier]")
-    d=analyser(detective,contexte)
-    afficher_scores(d)
+    scores=analyser(detective, verite)
+    afficher_scores(scores)
     print("Le procureur attend votre mandat. Qui est le coupable ?")
     print("Codes : V01 a V07 - ou 'aucun' si vous pensez qu'il n'y a pas de vol.")
-    e=None
-    f=True
-    while f:
-        g=input("Coupable (V01 a V07, ou 'aucun') : ")
-        g=g.strip().upper()
-        if g=="AUCUN":
-            e=None
-            f=False
+    code_accuse=None
+    continuer=True
+    while continuer:
+        rep=input("Coupable (V01 a V07, ou 'aucun') : ")
+        rep=rep.strip().upper()
+        if rep=="AUCUN":
+            code_accuse=None
+            continuer=False
         else:
-            h=False
-            for i in VISITEURS:
-                if i[0]==g:
-                    h=True
-            if h:
-                e=g
-                f=False
+            valide=False
+            for visiteur in VISITEURS:
+                if visiteur[0]==rep:
+                    valide=True
+            if valide:
+                code_accuse=rep
+                continuer=False
             else:
                 print("Code inconnu. Reessayez.")
-    j=None
-    if e!=None:
+    code_complice=None
+    if code_accuse!=None:
         print("Le coupable a-t-il agi avec un complice ?")
         print("Codes : E01 a E05 - ou 'aucun' s'il a agi seul.")
-        f=True
-        while f:
-            g=input("Complice (E01 a E05, ou 'aucun') : ")
-            g=g.strip().upper()
-            if g=="AUCUN":
-                j=None
-                f=False
+        continuer=True
+        while continuer:
+            rep=input("Complice (E01 a E05, ou 'aucun') : ")
+            rep=rep.strip().upper()
+            if rep=="AUCUN":
+                code_complice=None
+                continuer=False
             else:
-                h=False
-                for i in EMPLOYES:
-                    if i[0]==g:
-                        h=True
-                if h:
-                    j=g
-                    f=False
+                valide=False
+                for employe in EMPLOYES:
+                    if employe[0]==rep:
+                        valide=True
+                if valide:
+                    code_complice=rep
+                    continuer=False
                 else:
                     print("Code inconnu. Reessayez.")
-    _conclure(detective,contexte,verite,e,j)
+    _conclure(detective, contexte, verite, code_accuse, code_complice)
 
 
-def _conclure(detective, contexte, verite, accuse, complice_accuse):
-    f=verite["coupable_principal"]
-    g=verite["complice"]
-    h=verite["type_affaire"]
-    if h=="faux_vol":
-        if accuse==None:
-            i="affaire_resolue"
-            j=60
+def _conclure(detective, contexte, verite, code_accuse, code_complice):
+    coupable_reel=verite["coupable_principal"]
+    complice_reel=verite["complice"]
+    type_affaire=verite["type_affaire"]
+    if type_affaire=="faux_vol":
+        if code_accuse==None:
+            denouement="affaire_resolue"
+            points=60
         else:
-            i="erreur_judiciaire"
-            j=10
+            denouement="erreur_judiciaire"
+            points=10
     else:
-        if accuse==None:
-            i="affaire_non_resolue"
-            j=5
-        elif accuse==f:
-            if g==None:
-                if complice_accuse==None:
-                    i="affaire_resolue"
-                    j=60
+        if code_accuse==None:
+            denouement="affaire_non_resolue"
+            points=5
+        elif code_accuse==coupable_reel:
+            if complice_reel==None:
+                if code_complice==None:
+                    denouement="affaire_resolue"
+                    points=60
                 else:
-                    i="erreur_judiciaire"
-                    j=10
+                    denouement="erreur_judiciaire"
+                    points=10
             else:
-                if complice_accuse==g:
-                    i="affaire_resolue"
-                    j=60
+                if code_complice==complice_reel:
+                    denouement="affaire_resolue"
+                    points=60
                 else:
-                    i="coupable_trouve_complice_manquant"
-                    j=30
+                    denouement="coupable_trouve_complice_manquant"
+                    points=30
         else:
-            i="erreur_judiciaire"
-            j=10
-    detective["score"]=detective["score"]+j
+            denouement="erreur_judiciaire"
+            points=10
+    detective["score"]=detective["score"]+points
     print("==============================================================")
     print("VERDICT")
     print("==============================================================")
-    if i=="affaire_resolue":
-        if h=="faux_vol":
+    if denouement=="affaire_resolue":
+        if type_affaire=="faux_vol":
             print("Vous avez compris : aucun vol n'a eu lieu.")
             print("Les bijoux n'ont jamais quitte le musee et sont retrouves.")
         else:
             print("Accusation brillante. Le coupable est confondu.")
             print("Les bijoux sont retrouves et la justice est rendue au Louvre.")
-    elif i=="coupable_trouve_complice_manquant":
+    elif denouement=="coupable_trouve_complice_manquant":
         print("Le coupable est identifie, mais son complice court toujours.")
         print("Une partie de l'affaire reste irresolue.")
-    elif i=="erreur_judiciaire":
+    elif denouement=="erreur_judiciaire":
         print("Erreur judiciaire : une personne innocente a ete accusee a tort.")
         print("Le veritable coupable court toujours.")
     else:
         print("Faute d'accusation, le parquet classe l'affaire sans suite.")
         print("L'affaire du Louvre restera non resolue.")
-    print("Type d'affaire reel : "+h)
-    if f!=None:
-        print("Coupable reel : "+CODES[f])
+    print("Type d'affaire reel : "+type_affaire)
+    if coupable_reel!=None:
+        print("Coupable reel : "+CODES[coupable_reel])
     else:
         print("Coupable reel : aucun")
-    if g!=None:
-        print("Complice reel : "+CODES[g])
+    if complice_reel!=None:
+        print("Complice reel : "+CODES[complice_reel])
     print("Score final du detective : "+str(detective["score"]))
-    if accuse!=None:
-        k=CODES[accuse]
+    if code_accuse!=None:
+        noms_accuses=CODES[code_accuse]
     else:
-        k="aucun"
-    if complice_accuse!=None:
-        l=CODES[complice_accuse]
+        noms_accuses="aucun"
+    if code_complice!=None:
+        noms_complices=CODES[code_complice]
     else:
-        l="aucun"
-    m=""
-    m=m+"Rapport final de l'enquete\n"
-    m=m+"Detective : "+detective["nom"]+"\n"
-    m=m+"Type d'affaire : "+h+"\n"
-    if f!=None:
-        m=m+"Coupable reel : "+CODES[f]+"\n"
+        noms_complices="aucun"
+    rapport=""
+    rapport=rapport+"Rapport final de l'enquete\n"
+    rapport=rapport+"Detective : "+detective["nom"]+"\n"
+    rapport=rapport+"Type d'affaire : "+type_affaire+"\n"
+    if coupable_reel!=None:
+        rapport=rapport+"Coupable reel : "+CODES[coupable_reel]+"\n"
     else:
-        m=m+"Coupable reel : aucun\n"
-    if g!=None:
-        m=m+"Complice reel : "+CODES[g]+"\n"
+        rapport=rapport+"Coupable reel : aucun\n"
+    if complice_reel!=None:
+        rapport=rapport+"Complice reel : "+CODES[complice_reel]+"\n"
     else:
-        m=m+"Complice reel : aucun\n"
-    m=m+"Accuse par le detective : "+k+"\n"
-    m=m+"Complice accuse : "+l+"\n"
-    m=m+"Denouement : "+i+"\n"
-    m=m+"Score final : "+str(detective["score"])+"\n"
-    remplacer_rapport(m)
-    noter_au_journal("Fin de partie : "+i+", score "+str(detective["score"]))
+        rapport=rapport+"Complice reel : aucun\n"
+    rapport=rapport+"Accuse par le detective : "+noms_accuses+"\n"
+    rapport=rapport+"Complice accuse : "+noms_complices+"\n"
+    rapport=rapport+"Denouement : "+denouement+"\n"
+    rapport=rapport+"Score final : "+str(detective["score"])+"\n"
+    remplacer_rapport(rapport)
+    noter_au_journal("Fin de partie : "+denouement+", score "+str(detective["score"]))
     print("Rapport final enregistre dans data/rapport_final.txt")
     print("Journal de bord enregistre dans data/journal_enquete.txt")
     print("Merci d'avoir enquete, Detective "+detective["nom"]+".")
 
 
 def debuter_enquete(detective):
-    b=charger_fichier("sauvegarde.json")
-    c=False
-    d=None
-    e=None
-    if b["detective"]!=None:
-        f=input("Une sauvegarde existe. Reprendre la partie ? (o/n) : ")
-        if f.strip().lower()=="o":
-            c=True
-            for g in b["detective"]:
-                detective[g]=b["detective"][g]
-            d=b["contexte"]
-            e=b["verite"]
-    if not c:
-        e=_generer_partie()
-        d={"interroges":[]}
-    if c:
-        _afficher_etat(detective,e)
+    sauvegarde=charger_fichier("sauvegarde.json")
+    reprise=False
+    contexte=None
+    verite=None
+    if sauvegarde["detective"]!=None:
+        rep=input("Une sauvegarde existe. Reprendre la partie ? (o/n) : ")
+        if rep.strip().lower()=="o":
+            reprise=True
+            for cle in sauvegarde["detective"]:
+                detective[cle]=sauvegarde["detective"][cle]
+            contexte=sauvegarde["contexte"]
+            verite=sauvegarde["verite"]
+    if not reprise:
+        verite=_generer_partie()
+        contexte={"interroges":[]}
+    if reprise:
+        _afficher_etat(detective, verite)
         entrer()
     while detective["chapitre"]<6:
-        f=detective["chapitre"]
-        if f==1:
-            _chapitre1(detective,d,e)
-        elif f==2:
-            _chapitre2(detective,d,e)
-        elif f==3:
-            _chapitre3(detective,d,e)
-        elif f==4:
-            _chapitre4(detective,d,e)
-        elif f==5:
-            _chapitre5(detective,d,e)
-        b={"detective":detective,"contexte":d,"verite":e,"sauvegarde_le":time.strftime("%d/%m/%Y %H:%M:%S")}
-        ecrire_json(b,"sauvegarde.json")
-    _chapitre6(detective,d,e)
-    b={"detective":None,"contexte":None,"verite":None,"sauvegarde_le":None}
-    ecrire_json(b,"sauvegarde.json")
+        chapitre=detective["chapitre"]
+        if chapitre==1:
+            _chapitre1(detective, contexte, verite)
+        elif chapitre==2:
+            _chapitre2(detective, contexte, verite)
+        elif chapitre==3:
+            _chapitre3(detective, contexte, verite)
+        elif chapitre==4:
+            _chapitre4(detective, contexte, verite)
+        elif chapitre==5:
+            _chapitre5(detective, contexte, verite)
+        sauvegarde={"detective":detective,"contexte":contexte,"verite":verite,"sauvegarde_le":time.strftime("%d/%m/%Y %H:%M:%S")}
+        ecrire_json(sauvegarde, "sauvegarde.json")
+    _chapitre6(detective, contexte, verite)
+    sauvegarde={"detective":None,"contexte":None,"verite":None,"sauvegarde_le":None}
+    ecrire_json(sauvegarde, "sauvegarde.json")
