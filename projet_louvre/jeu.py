@@ -70,8 +70,21 @@ def _afficher_etat(detective, verite):
     for code in indices:
         print(code)
 
- def _relever_indice(detective, code, verite):
-            if code in choisir_indices(verite["type_affaire"]):
-                if code not in detective["indices_trouves"]:
-                    detective["indices_trouves"].append(code)
-                    print("Nouvel indice trouvé :", code)
+
+def _relever_indice(detective, code, verite):
+    if code in choisir_indices(verite["type_affaire"]):
+        if code not in detective["indices_trouves"]:
+            detective["indices_trouves"].append(code)
+            print("Nouvel indice trouvé :", code)
+
+
+def _chapitre1(detective, contexte, verite):
+    detective["chapitre"] = 1
+
+    print("Chapitre 1 : Le vol des bijoux")
+    print("Des bijoux ont disparu au musée du Louvre.")
+    print("Vous devez découvrir ce qui s'est passé.")
+
+    _afficher_etat(detective, verite)
+
+    entrer()
