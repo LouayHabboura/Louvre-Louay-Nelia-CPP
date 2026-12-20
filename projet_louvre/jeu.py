@@ -1,7 +1,9 @@
 import random
 from personnages import VISITEURS, EMPLOYES, CODES
-from utils import charger_fichier, ecrire_json
-
+from utils import charger_fichier, ecrire_json,noter_au_journal,remplacer_rapport
+from mini_jeux import incoherence,enigme_logique,mots_cles,horaires
+from indices import choisir_indices,analyser,afficher_cartes,afficher_scores
+from enquete import interroger,trouver_personne
 def entrer():
     input("Appuyez sur Entrée pour continuer")
 
@@ -104,23 +106,25 @@ def _chapitre4(detective, contexte, verite):
     print("Le laboratoire et le service video rendent leurs conclusions :")
     d = len(a["indices_trouves"])
     _relever_indice(a, "I02", c)
-    if len(a["indices_trouves"]) > d:
+    if d<len(a["indices_trouves"]):
         print("[+ Indice I02 ajoute a votre dossier]")
-    d = len(a["indices_trouves"])
+    d=len(a["indices_trouves"])
     _relever_indice(a, "I06", c)
-    if len(a["indices_trouves"]) > d:
+    if d<len(a["indices_trouves"]):
         print("[+ Indice I06 ajoute a votre dossier]")
-    d = len(a["indices_trouves"])
+    d=len(a["indices_trouves"])
     _relever_indice(a, "I08", c)
-    if len(a["indices_trouves"]) > d:
+    if d<len(a["indices_trouves"]):
         print("[+ Indice I08 ajoute a votre dossier]")
     afficher_cartes(a, c)
-    incoherence(a, c)
-    d = analyser(a, c)
+    incoherence(a,c)
+    d=analyser(a,c)
     afficher_scores(d)
     noter_au_journal("Chapitre 4 : analyse des indices.")
     entrer()
-    a["chapitre"] = 5
+    a["chapitre"]=5
+
+
 def _chapitre5(detective, contexte, verite):
     pass
 
