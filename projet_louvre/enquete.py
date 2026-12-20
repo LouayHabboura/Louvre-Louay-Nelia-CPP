@@ -49,7 +49,7 @@ def interroger(detective, code, verite, contexte):
             deja=True
     if not deja:
         contexte["interroges"].append(code)
-        detective["score"] = detective["score"]0+5
+        detective["score"] = detective["score"]+5
     if categorie=="visiteur":
         deja_suspect=False
         for c in detective["suspects_identifies"]:
